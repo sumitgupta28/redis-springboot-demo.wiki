@@ -44,3 +44,55 @@ Multiple producer applications can add data to a stream. And several consumer ap
 
 
 **Note** :- Redis guarantees that a single message wouldn’t be processed multiple times by multiple consumers within a consumer group.
+
+
+### Advantages
+* High performance - In-memory storage results in low latencies and high throughput. Log-structured data model allows efficient reads and writes to Redis Streams.
+
+* Flexible data model - The data model is schema-less and clients can store any set of key-value pairs.
+
+* Integration with other Redis Data Structures - Streams can seamlessly integrate with other Redis Data Structures such as Lists, Sets and Hashes.
+
+* Ease of use - Redis Streams provide APIs, CLIs and SDKs in multiple languages to manipulate the data structure.
+
+* Time-series data - Each stream entry contains an id field that has timestamp. All the stream entries are ordered and hence it makes it suitable for applications that need time-series data management.
+
+### Disadvantages
+* Durability - As the data is stored in-memory, there is a risk of data loss. Hence, shouldn’t be preferred if you require strong durability guarantees.
+
+* Limited message retention - Due to memory constraints, you can’t infinitely retain all the messages in a stream. Clients have to purge or configure Redis Streams to automatically purge the data.
+
+* Complex event processing - Redis Streams don’t support complex event processing capabilities such as the ones provided by Apache Kafka or Apache Flink.
+
+***
+
+## Redis Streams Vs Redis Pub-Sub
+
+### Redis Pub-Sub
+Redis Pub-Sub (Publisher-Subscriber) is a data structure that stores the messages sent by producers and immediately sends it to consumers. In case a consumer doesn’t exist, then the message gets lost.
+
+Below diagram illustrates how Redis Pub-Sub works.
+
+<img width="1000" height="500" alt="image" src="https://github.com/user-attachments/assets/a697cb68-003f-49c8-b57e-c09c334375b9" />
+
+
+### Summary of differences
+The below table compares the different features and its support in Redis Streams & Pub-Sub :-
+
+<img width="1000" height="500" alt="image" src="https://github.com/user-attachments/assets/72782c19-0f93-47a3-8877-af3eb1f385f0" />
+
+***
+
+## Redis Streams Vs Apache Kafka
+### Apache Kafka
+Apache Kafka is an open-source distributed event-streaming platform for building real-time data pipelines. There are many commonalities in the working of Kafka and Redis Streams, such as consumer groups, append-only data insertion, etc.
+
+However, there are subtle differences in their architecture. Apache Kafka is designed to process high volumes of data with low latency. Additionally, it’s a distributed commit log and allows consumers to read and replay messages whenever needed.
+
+Unlike Redis Streams, Apache Kafka guarantees data durability and protection from data loss. It also integrates with other stream processing frameworks, such as Apache Flink and Apache Spark.
+
+**_Summary of differences_**
+The following table captures the key differences between Redis Streams and Kafka:-
+
+<img width="1000" height="800" alt="image" src="https://github.com/user-attachments/assets/91f8901b-63b0-45d7-8cc9-352f515efb35" />
+
